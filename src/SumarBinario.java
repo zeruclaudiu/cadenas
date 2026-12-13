@@ -1,51 +1,42 @@
-import java.util.Scanner;
-
 public class SumarBinario {
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String numero1;
-        String numero2;
-        int acarreo = 0;
-        int suma = 0;
+        String binario1 = "1010";
+        String binario2 = "1111";
+
+        System.out.println(sumaBinario(binario1, binario2));
+    }
+
+    public static String sumaBinario(String binario1, String binario2) {
         String resultado = "";
-        System.out.println("Introduce el primero numero binario (mismas cifras que numero 2) ");
-        numero1 = sc.nextLine();
+        int acarreo = 0;
+        int a, b;
 
-        System.out.println("Introduce el segundo numero binario (mismas cifras que numero 1) ");
-        numero2 = sc.nextLine();
-        if (numero1.length() == numero2.length()) {
+        for (int i = binario1.length() - 1; i >= 0; i--) {
+            a = Character.getNumericValue(binario1.charAt(i));
+            b = Character.getNumericValue(binario2.charAt(i));
 
-        for (int i = numero1.length() - 1; i >= 0; i--) {
-            int digito1 = Character.getNumericValue(numero1.charAt(i));
-            int digito2 = Character.getNumericValue(numero2.charAt(i));
-            suma = digito1 + digito2+acarreo;
+            int suma = a + b + acarreo;
+
             if (suma == 0) {
-                resultado =  "0" + resultado;
                 acarreo = 0;
-            }else if (suma == 1){
-                resultado =  "1" + resultado;
-                acarreo = 0;
-
-            }else if (suma == 2) {
                 resultado = "0" + resultado;
-                acarreo = 1;
-            }else {
+            } else if (suma == 1) {
+                acarreo = 0;
                 resultado = "1" + resultado;
+            } else if (suma == 2) {
                 acarreo = 1;
+                resultado = "0" + resultado;
+            } else if (suma == 3) {
+                acarreo = 1;
+                resultado = "1" + resultado;
             }
         }
-        if (acarreo == 1) {
 
+        if (acarreo == 1) {
             resultado = "1" + resultado;
         }
-            System.out.println(resultado);
-        }
-        else {
-            System.out.println("Los numeros no tienen las mismas cifras");
-        }
 
-
-
-
+        return resultado;
     }
 }

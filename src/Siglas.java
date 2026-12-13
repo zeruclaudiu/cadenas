@@ -1,31 +1,16 @@
-import java.util.Scanner;
-
 public class Siglas {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.println("Introduce una frase:");
-        String frase = sc.nextLine();
-
-        String siglas = "";
-        String[] palabras = frase.split("\\s+");
-
-        for (int i = 0; i < palabras.length; i++) {
-
-            if (Character.isUpperCase(palabras[i].charAt(0))) {
-                siglas += palabras[i].charAt(0);
-
-
-
-            }
-        }                System.out.println(frase +"// Las siglas son: " + siglas);
-
-
-
-
-
-
-
-    }
-}
+ public static void main(String[] args) {
+         String texto = "Escuela Oficial de Idiomas";
+         System.out.println(Siglas(texto));
+         }
+ public static String Siglas(String texto) {
+         String siglas = "";
+         String[] cadenas = texto.split("\\s+");
+         for (int i = 0; i < cadenas.length; i++) {
+             if (Character.isUpperCase(cadenas[i].charAt(0))) {
+                 siglas += cadenas[i].charAt(0);
+                 }
+             }
+         return siglas;
+ }
+ }

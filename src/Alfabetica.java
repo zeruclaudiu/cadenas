@@ -1,25 +1,22 @@
-import java.util.Scanner;
 
 public class Alfabetica {
+
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        System.out.println("Introduce una palabra: ");
-        String palabra = input.nextLine();
+        String palabra = "amor";
 
-        boolean alfabetica = true;
-        for (int i = 0; i < palabra.length()-1; i++){
-            if (palabra.charAt(i) > palabra.charAt(i+1)){
-                alfabetica = false;
+        if (esAlfabetica(palabra)) {
+            System.out.println(palabra + " -> Si");
+        } else {
+            System.out.println(palabra + " -> No");
+        }
+    }
 
-                System.out.println(palabra+ " -> No ");
-                break;
+    public static boolean esAlfabetica(String palabra) {
+        for (int i = 0; i < palabra.length() - 1; i++) {
+            if (palabra.charAt(i) > palabra.charAt(i + 1)) {
+                return false;
             }
-
         }
-        if (alfabetica){
-
-            System.out.println(palabra+ " -> Si ");
-        }
-
+        return true;
     }
 }
